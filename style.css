@@ -852,3 +852,32 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 .callbtn.decline:active{box-shadow:0 3px 0 var(--maroon-d),0 0 0 4px var(--red)}
 .callbtn.decline::before,.callbtn.decline::after{border-color:var(--red)}
 .callbtn.decline svg{transform:rotate(135deg);animation:none}
+.intro.gone{pointer-events:none}
+
+/* about / rules / join: new copy */
+.about-head{
+  font-family:var(--narrow);font-weight:400;color:var(--maroon);line-height:1;
+  font-size:clamp(40px,8vw,66px);margin:2px 0 4px;
+}
+.rules:not(.steps) li::before{content:counter(r);font-size:26px;width:44px;height:44px;border-radius:50%}
+.steps li b{display:block;margin-bottom:4px}
+.sb{display:block}
+.chip-label{font-weight:700;color:var(--maroon-d);align-self:center;margin-right:2px}
+.hl{font-weight:700;color:var(--green-d);background:rgba(169,205,188,.55);padding:1px 8px;border-radius:6px}
+.rules:not(.steps) li{min-height:66px;display:flex;align-items:center}
+
+/* about + join content update */
+.about-head{font-size:clamp(40px,7vw,64px);margin-bottom:4px;animation:vmIn .6s both}
+.steps li b{display:block;margin-bottom:5px}
+.chip-label{display:block;font-weight:700;margin-top:8px;font-size:.95em}
+.chip-label.ok{color:var(--green-d)}
+.chip-label.no{color:var(--red)}
+
+/* operator photos: keep faces in the 4:5 frame */
+.ct-card:nth-child(1) img{object-position:50% 25%}
+.ct-card:nth-child(2) img{object-position:50% 30%}
+.ct-card:nth-child(3) img{object-position:50% 20%}
+.ct-card:nth-child(4) img{object-position:50% 25%}
+/* kalila / kalev photos swapped: adjust crop focus */
+.ct-card:nth-child(3) img{object-position:50% 25%}
+.ct-card:nth-child(4) img{object-position:50% 20%}
