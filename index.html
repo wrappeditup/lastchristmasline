@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Last Christmas Line · Closed Agency</title>
+<meta name="description" content="Merry Christmas, please don't call. Check your code on the Last Christmas Line.">
+<meta name="theme-color" content="#7a1124">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📞</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- INTRO: poster-style incoming call -->
+<div id="intro" class="intro">
+  <div class="intro-grid"></div>
+  <div class="intro-dots"></div>
+  <div class="p-wrap">
+    <div class="p-stage">
+      <h2 class="p-line p-l1"><span class="fo">S</span><span class="fg">o, who&#39;s</span></h2>
+      <h2 class="p-line p-l2"><span class="fk">on the </span><span class="fy">L</span><span class="fk">ine</span></h2>
+      <span class="p-sticker">99x missed call</span>
+      <svg class="p-phone" viewBox="0 0 400 330" aria-hidden="true">
+        <g class="ringlines" fill="none" stroke="#7a1124" stroke-width="6" stroke-linecap="round">
+          <path d="M14 70 Q2 92 14 114"/><path d="M-4 56 Q-24 92 -4 128"/>
+          <path d="M386 70 Q398 92 386 114"/><path d="M404 56 Q424 92 404 128"/>
+        </g>
+        <path d="M60 296 C8 296 8 336 52 330" fill="none" stroke="#7a1124" stroke-width="7" stroke-linecap="round" class="cord"/>
+        <path d="M26 310 L26 258 Q26 160 108 144 L292 144 Q374 160 374 258 L374 310 Z" fill="#3f8a6a" stroke="#1f4d3a" stroke-width="7" stroke-linejoin="round"/>
+        <circle cx="200" cy="236" r="88" fill="#fbf0dc" stroke="#1f4d3a" stroke-width="7"/>
+        <circle cx="247.5" cy="202.7" r="9.5" fill="#a31428" stroke="#4f0a16" stroke-width="3"/><circle cx="227.2" cy="184.8" r="9.5" fill="#a31428" stroke="#4f0a16" stroke-width="3"/><circle cx="201.0" cy="178.0" r="9.5" fill="#a31428" stroke="#4f0a16" stroke-width="3"/><circle cx="174.6" cy="183.9" r="9.5" fill="#a31428" stroke="#4f0a16" stroke-width="3"/><circle cx="153.7" cy="201.1" r="9.5" fill="#a31428" stroke="#4f0a16" stroke-width="3"/><circle cx="142.9" cy="225.9" r="9.5" fill="#a31428" stroke="#4f0a16" stroke-width="3"/><circle cx="144.5" cy="253.0" r="9.5" fill="#a31428" stroke="#4f0a16" stroke-width="3"/><circle cx="158.3" cy="276.3" r="9.5" fill="#a31428" stroke="#4f0a16" stroke-width="3"/><circle cx="181.1" cy="290.8" r="9.5" fill="#a31428" stroke="#4f0a16" stroke-width="3"/><circle cx="208.1" cy="293.4" r="9.5" fill="#a31428" stroke="#4f0a16" stroke-width="3"/>
+        <circle cx="200" cy="236" r="27" fill="#3f8a6a" stroke="#1f4d3a" stroke-width="5"/>
+        <g class="handset">
+          <path d="M44 160 Q30 100 92 92 L308 92 Q370 100 356 160 L312 160 L306 122 L94 122 L88 160 Z" fill="#a31428" stroke="#4f0a16" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M120 106 L280 106" stroke="#f1a3b4" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        </g>
+      </svg>
+      <p class="p-small">The number you have reached is closed for Christmas.</p>
+    </div>
+    <div class="intro-btns">
+      <button id="btnDecline" class="btn btn-decline" type="button">Decline</button>
+      <button id="btnAnswer" class="btn btn-answer" type="button">Answer</button>
+    </div>
+    <p class="p-credit">Last Christmas Line 2026. All Right Reserved.</p>
+  </div>
+</div>
+
+
+<div id="lightbox" class="lightbox" hidden>
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <img id="lbImg" alt="">
+</div>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="page">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <span class="flakes" aria-hidden="true"><i>❄</i><i>❄</i></span>
+    <h1 class="agency">Closed Agency</h1>
+    <span class="flakes" aria-hidden="true"><i>❄</i><i>❄</i></span>
+  </header>
+
+  <main class="stage view" id="view-check">
+    <a class="menu-pill" href="#landing" data-view="landing">&larr; Menu</a>
+
+    <!-- PHONE -->
+    <section class="phone" id="phone" aria-label="Phone">
+      <div class="phone-inner">
+        <div class="phone-head">
+          <button class="back" type="button" aria-label="Back" id="backBtn">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <h3 id="screenTitle">Messages</h3>
+        </div>
+
+        <div class="screens">
+          <!-- CALL -->
+          <div class="screen" id="screen-call">
+            <div class="halftone"></div>
+            <div class="callbox solo">
+              <p class="calling" id="callingText"><span class="fy">C</span><span class="fk">alling</span><span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
+              <div class="call-actions">
+                <button id="declineBtn" class="callbtn decline" type="button" aria-label="Decline">
+                  <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1z"/></svg>
+                </button>
+                <a id="callBtn" class="callbtn answer" href="https://www.youtube.com/watch?v=aBpYk9vuneE" target="_blank" rel="noopener" aria-label="Answer: open the song on YouTube">
+                  <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- MESSAGES -->
+          <div class="screen" id="screen-msg">
+            <div class="halftone"></div>
+            <div class="chat" id="chat"></div>
+          </div>
+
+          <!-- NOTIFICATIONS -->
+          <div class="screen" id="screen-notif">
+            <div class="halftone"></div>
+            <ul class="notifs" id="notifs"></ul>
+          </div>
+
+          <!-- HOME (code checker) -->
+          <div class="screen active" id="screen-home">
+            <div class="halftone"></div>
+            <div class="home">
+              <p class="home-title"><span class="fo">E</span><span class="fk">nter your </span><span class="fy">C</span><span class="fk">ode</span></p>
+              <p class="home-sub">Have a code? Find out if your line is open.</p>
+              <div class="field">
+                <input id="codeInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="e.g. AB123" aria-label="Your code">
+                <button id="checkBtn" class="btn btn-check" type="button">Check Line</button>
+              </div>
+              <div class="result" id="result" aria-live="polite"></div>
+              <span class="missed">99x missed call</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- NAV: Home · Call · Notification · Message -->
+        <nav class="nav" aria-label="Main">
+          <button class="nav-btn active" data-go="home" type="button" aria-label="Home">
+            <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-btn" data-go="call" type="button" aria-label="Call">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1z"/></svg>
+            <span>Call</span>
+          </button>
+          <button class="nav-btn" data-go="notif" type="button" aria-label="Notification">
+            <svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5-6.7V3a2 2 0 0 0-4 0v1.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>
+            <span class="dot" id="notifDot">99+</span>
+            <span>Alerts</span>
+          </button>
+          <button class="nav-btn" data-go="msg" type="button" aria-label="Message">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+            <span>Message</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===== LANDING ===== -->
+  <main class="landing view active" id="view-landing">
+    <div class="bubble landing-bubble"><span>please don't<br>call!</span></div>
+    <div class="title" aria-label="Last Christmas Line">
+      <div class="t-glow"></div>
+      <div class="t-row t1"><span class="L">L</span><span class="ast">ast</span></div>
+      <div class="t-row t2"><span class="xmas">christm<span class="star-a">a</span>s</span></div>
+      <div class="t-row t3"><span class="LL">L</span><span class="ine">ine</span></div>
+    </div>
+    <div class="lmenu">
+      <p class="lhello"><span class="fo">P</span><span class="fk">ick a line</span><span class="fg">...</span></p>
+      <nav class="lgrid" aria-label="Sections">
+        <a class="lbtn g" href="#about" data-view="about" style="--i:0">
+          <span class="lico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><rect x="10.6" y="10" width="2.8" height="8" rx="1.2" fill="currentColor"/><circle cx="12" cy="6.8" r="1.7" fill="currentColor"/></svg></span><span class="llabel"><span class="fo">A</span><span class="fg">bout</span></span>
+        </a>
+        <a class="lbtn r" href="#rules" data-view="rules" style="--i:1">
+          <span class="lico"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M9 11h8M9 15h8M9 19h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></span><span class="llabel"><span class="fy">R</span><span class="fk">ules</span></span>
+        </a>
+        <a class="lbtn r" href="#join" data-view="join" style="--i:2">
+          <span class="lico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4.2"/><path d="M1.5 21c0-4.6 3.4-7 7.5-7s7.5 2.4 7.5 7z"/><path d="M19 5v7M15.5 8.5h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></span><span class="llabel"><span class="fo">J</span><span class="fg">oin</span></span>
+        </a>
+        <a class="lbtn g" href="#caretaker" data-view="caretaker" style="--i:3">
+          <span class="lico"><svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8.5 2.600C20.500 15.800 12 21 12 21z"/></svg></span><span class="llabel"><span class="fy">C</span><span class="fk">aretaker</span></span>
+        </a>
+      </nav>
+      <a class="lcta" href="#check" data-view="check">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.58a1 1 0 0 1-.25 1z"/></svg>
+        <span class="cta-text"><span class="fo">C</span><span class="fk">heck Your </span><span class="fy">L</span><span class="fk">ine</span></span>
+      </a>
+      <span class="missed lmissed">99x missed call</span>
+    </div>
+  </main>
+
+  <!-- ===== ABOUT ===== -->
+  <main class="subpage view" id="view-about">
+    <article class="card">
+      <a class="btn btn-decline back-link" href="#landing" data-view="landing">&larr; Back</a>
+      <h2 class="card-title"><span class="fo">A</span><span class="fg">bout</span></h2>
+      <div class="card-body">
+        <!-- EDIT: ABOUT CONTENT STARTS HERE -->
+        <div class="vm-head" style="--i:0">📞 1 new voicemail · 12:07 AM · Unknown Number</div>
+        <p class="vm-line " style="--i:1">Hi. You’ve reached Last Christmas Line.</p>
+        <p class="vm-line " style="--i:2">Yes, we know. The song said please don’t call. We know it’s past midnight, we know you’ve been staring at your phone for a while, and we know you told yourself you wouldn’t do this again.</p>
+        <p class="vm-line " style="--i:3">But the snow is still falling, the lights are still on, and we kept the line open for you.</p>
+        <p class="vm-line " style="--i:4">For five nights only, we’re running as a temporary closed agency (CA). It’s a hidden little frequency for anyone who can’t let December end quietly, where your favorite K-stars are waiting on the other side. No crowds, no noise, no pressure. Just a warm signal, a few simple rules, and a seat that already has your name on it.</p>
+        <p class="vm-line " style="--i:5">We can’t keep the line open forever. When the fifth night ends, the call ends, and nobody gets a second ring. So don’t spend your five nights wondering if you should have answered.</p>
+        <p class="vm-line " style="--i:6">Read our rules. Make your code. We’ll pick up on the other end.</p>
+        <p class="vm-line vm-strong" style="--i:7">This time, ignore the song.</p>
+        <span class="beep vm-line" style="--i:9">Beep.</span>
+        <!-- EDIT: ABOUT CONTENT ENDS HERE -->
+      </div>
+      <span class="missed card-tag">99x missed call</span>
+    </article>
+  </main>
+
+  <!-- ===== RULES ===== -->
+  <main class="subpage view" id="view-rules">
+    <article class="card">
+      <a class="btn btn-decline back-link" href="#landing" data-view="landing">&larr; Back</a>
+      <h2 class="card-title"><span class="fy">R</span><span class="fk">ules</span></h2>
+      <div class="card-body">
+        <!-- EDIT: RULES CONTENT STARTS HERE -->
+        <ol class="rules">
+          <li>Every person gets one account only. Our switchboard has a limited number of lines, so multiple registrations from the same person will not be accepted.</li>
+          <li>Open to all K-stars born between 2000 and 2009. Please check that your muse is not on our restricted list before registering.</li>
+          <li>Each muse can only be taken by one caller. The only exception is real-life twins.</li>
+          <li>Stay connected by earning 1,000 points on Day 1, then 500 points every day after that. Fall short, and your line will be cut.</li>
+          <li>CIC, swapping main accounts, and using any material from outside the agency are not tolerated under any circumstances.</li>
+          <li>No NSFW content. Treat every fellow caller kindly and help us keep the line friendly for everyone.</li>
+          <li>You may switch your muse one time only, and only once 24 hours have passed since you started. Think carefully before you pick.</li>
+          <li>We don’t offer hiatus during this short season. For urgent matters, contact the Caretaker directly.</li>
+          <li>Last Christmas Line runs for 5 days only, so we expect you to stay active until the end. Any account silent for 24 hours will be treated as hung up, and its line may be disconnected. ☎︎</li>
+        </ol>
+        <!-- EDIT: RULES CONTENT ENDS HERE -->
+      </div>
+      <span class="missed card-tag">99x missed call</span>
+    </article>
+  </main>
+
+  <!-- ===== JOIN ===== -->
+  <main class="subpage view" id="view-join">
+    <article class="card">
+      <a class="btn btn-decline back-link" href="#landing" data-view="landing">&larr; Back</a>
+      <h2 class="card-title"><span class="fo">J</span><span class="fg">oin</span></h2>
+      <div class="card-body">
+        <!-- EDIT: JOIN CONTENT STARTS HERE -->
+        <h3 class="sub-title"><span class="fy">H</span><span class="fk">ow to </span><span class="fo">J</span><span class="fg">oin</span></h3>
+        <ol class="rules steps">
+          <li><b>Get familiar first.</b> Start by following Last Christmas Line and exploring the website. Go through the rules and requirements carefully, and only register once you understand everything.</li>
+          <li><b>Pick your entry.</b> You can join through the Early Line or the Grand Opening. The Early Line is limited to 5 callers, and everyone else is welcome once the Grand Opening begins. Check our schedule so you know when to dial in.</li>
+          <li><b>Create your code.</b> Make a personal registration code of exactly 5 characters: 2 letters followed by 3 numbers. A code in any other format will be rejected, so check it again before you send your form.</li>
+          <li><b>Wait for confirmation.</b> Our switchboard will review your registration. When you are accepted, send a screenshot of your code that shows the timestamp. This is your proof of acceptance, so save it.</li>
+          <li><b>Set up your account.</b> Prepare the account you’ll use for the event. Both new and old accounts are fine. An old account must be clean, and nobody should know it belongs to you. Usernames can only be a single word.<span class="chips"><span class="chip ok">Seonghyeon ✅</span><span class="chip ok">James ✅</span><span class="chip no">Ahn Keonho ❌</span></span>Next, add your muse sign to your profile so our operators can find you quickly. Use your muse’s stage name.<span class="chips"><span class="chip ok">LineJuhoon ✅</span></span></li>
+          <li><b>You’re connected.</b> With your registration verified, you’re ready to go. Keep your confirmation screenshot handy, meet your fellow callers, and wait for the line to ring.</li>
+        </ol>
+        <a class="btn btn-answer join-btn" href="#join" data-view="join">Register link coming soon</a>
+        <!-- EDIT: JOIN CONTENT ENDS HERE -->
+      </div>
+      <span class="missed card-tag">99x missed call</span>
+    </article>
+  </main>
+
+  <!-- ===== CARETAKER ===== -->
+  <main class="subpage view" id="view-caretaker">
+    <article class="card">
+      <a class="btn btn-decline back-link" href="#landing" data-view="landing">&larr; Back</a>
+      <h2 class="card-title"><span class="fy">C</span><span class="fk">aretaker</span></h2>
+      <div class="card-body">
+        <!-- EDIT: CARETAKER CONTENT STARTS HERE -->
+        <p>Meet the people taking care of the line.</p>
+        <div class="caretakers">
+          <button class="ct-card" type="button" aria-label="View Ryul">
+            <span class="ct-photo"><img src="caretaker-ryul.jpg" alt="Ryul, caretaker" loading="lazy"></span>
+            <span class="ct-name"><span class="fo">R</span><span class="fg">yul</span></span>
+          </button>
+          <button class="ct-card" type="button" aria-label="View Anton">
+            <span class="ct-photo"><img src="caretaker-anton.jpg" alt="Anton, caretaker" loading="lazy"></span>
+            <span class="ct-name"><span class="fy">A</span><span class="fk">nton</span></span>
+          </button>
+          <button class="ct-card" type="button" aria-label="View Yuha">
+            <span class="ct-photo"><img src="caretaker-yuha.jpg" alt="Yuha, caretaker" loading="lazy"></span>
+            <span class="ct-name"><span class="fo">Y</span><span class="fg">uha</span></span>
+          </button>
+          <button class="ct-card" type="button" aria-label="View Carmen">
+            <span class="ct-photo"><img src="caretaker-carmen.jpg" alt="Carmen, caretaker" loading="lazy"></span>
+            <span class="ct-name"><span class="fy">C</span><span class="fk">armen</span></span>
+          </button>
+        </div>
+        <!-- EDIT: CARETAKER CONTENT ENDS HERE -->
+      </div>
+      <span class="missed card-tag">99x missed call</span>
+    </article>
+  </main>
+
+  <footer class="bottombar">
+    <div class="curve"></div>
+    <p class="merry">Merry Christmas</p>
+  </footer>
+</div>
+
+<!-- music -->
+<button id="musicBtn" class="music" type="button" aria-pressed="false" aria-label="Toggle music">
+  <svg viewBox="0 0 24 24" class="ico-on"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <span id="musicLabel">Play music</span>
+</button>
+<audio id="bgm" loop preload="none"></audio>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
