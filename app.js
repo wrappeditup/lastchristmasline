@@ -371,7 +371,8 @@
     if (CFG.APPS_SCRIPT_URL) p = lookupScript(code);
     else if (CFG.SHEET_CSV_URL) p = lookupSheet(code);
     else p = lookupDemo(code);
-    p = p.catch(function () { return lookupDemo(code); });
+    // With a real Google source connected, a failed lookup must not fall back to the demo codes.
+    if (!CFG.APPS_SCRIPT_URL && !CFG.SHEET_CSV_URL) p = p.catch(function () { return lookupDemo(code); });
 
     Promise.all([p, new Promise(function (r) { setTimeout(r, 1100); })]).then(function (out) {
       var r = out[0];
@@ -388,6 +389,10 @@
         show("no", "Line closed ✕", esc(r.message || "Your code did not pass."));
         say("please don't<br>call!"); shake();
       }
+    }).catch(function () {
+      checkBtn.classList.remove("loading");
+      show("no", "Line busy", "We couldn't reach the switchboard. Please try again in a moment.");
+      shake();
     });
   }
   checkBtn.addEventListener("click", check);
