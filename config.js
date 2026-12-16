@@ -48,6 +48,7 @@ window.LCL_CONFIG = {
   COLUMN_CODE: "code",
   COLUMN_STATUS: "status",
   COLUMN_MESSAGE: "message",
+  COLUMN_MUSE: "muse",
 
   // Words in the status column that count as "passed"
   PASS_WORDS: ["pass", "passed", "yes", "ok", "lolos", "true", "approved"],
@@ -58,7 +59,7 @@ window.LCL_CONFIG = {
 
   // Used when SHEET_CSV_URL is empty or the sheet cannot be reached
   DEMO_CODES: {
-    "AG384": { pass: true,  message: "The line is open. Merry Christmas!" },
+    "AG384": { pass: true,  message: "The line is open. Merry Christmas!", muse: "Ryul" },
     "AS939": { pass: false, message: "Not this time. Please don't call!" }
   }
 };

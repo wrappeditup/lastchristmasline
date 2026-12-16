@@ -881,3 +881,9 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 /* kalila / kalev photos swapped: adjust crop focus */
 .ct-card:nth-child(3) img{object-position:50% 25%}
 .ct-card:nth-child(4) img{object-position:50% 20%}
+
+/* muse shown under the result */
+.muse{display:block;margin-top:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--maroon-d);font-size:.9em;font-weight:700}
+.muse b{font-family:"Klasikap","Grinched",var(--narrow);font-weight:400;font-size:1.15em;letter-spacing:.4px}
+
+.result .dbg{display:block;margin-top:8px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.18);font-weight:400;font-size:.75em;line-height:1.2;word-break:break-word;text-align:left}

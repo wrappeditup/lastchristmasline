@@ -321,13 +321,15 @@
         var ci = head.indexOf((CFG.COLUMN_CODE || "code").toLowerCase());
         var si = head.indexOf((CFG.COLUMN_STATUS || "status").toLowerCase());
         var mi = head.indexOf((CFG.COLUMN_MESSAGE || "message").toLowerCase());
+        var ui = head.indexOf((CFG.COLUMN_MUSE || "muse").toLowerCase());
         if (ci < 0 || si < 0) throw new Error("Columns not found");
         for (var i = 1; i < rows.length; i++) {
           if ((rows[i][ci] || "").trim().toUpperCase() === code) {
             var st = (rows[i][si] || "").trim().toLowerCase();
             return {
               pass: (CFG.PASS_WORDS || ["pass"]).indexOf(st) > -1,
-              message: mi > -1 ? (rows[i][mi] || "").trim() : ""
+              message: mi > -1 ? (rows[i][mi] || "").trim() : "",
+              muse: ui > -1 ? (rows[i][ui] || "").trim() : ""
             };
           }
         }
@@ -339,10 +341,13 @@
     var url = CFG.APPS_SCRIPT_URL;
     url += (url.indexOf("?") > -1 ? "&" : "?") + "code=" + encodeURIComponent(code) + "&t=" + Date.now();
     return fetch(url, { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (j) {
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function (t) {
+        var j;
+        try { j = JSON.parse(t); }
+        catch (e) { throw new Error("The script did not return data. In Deploy > Manage deployments, 'Who has access' must be Anyone."); }
         if (j.error) throw new Error(j.error);
-        return j.found ? { pass: !!j.pass, message: j.message || "" } : null;
+        return j.found ? { pass: !!j.pass, message: j.message || "", muse: j.muse || "", undecided: !!j.undecided } : null;
       });
   }
 
@@ -354,6 +359,9 @@
   function show(kind, title, msg) {
     result.className = "result show " + kind;
     result.innerHTML = "<b>" + title + "</b>" + msg;
+  }
+  function museHtml(r) {
+    return r && r.muse ? '<span class="muse">Your muse: <b>' + esc(r.muse) + "</b></span>" : "";
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
@@ -381,17 +389,22 @@
         show("no", "Not found", "We couldn't find that code.");
         say("Wrong<br>number!"); shake();
       } else if (r.pass) {
-        show("ok", "Line open! ✓", esc(r.message || "Your code passed. Merry Christmas!"));
+        show("ok", "Line open! ✓", esc(r.message || (r.undecided ? "Your code is registered. Your muse is still undecided." : "Your code passed. Merry Christmas!")) + museHtml(r));
         say("Pick up!<br>Merry<br>Christmas!");
         var b = checkBtn.getBoundingClientRect();
         confetti(40, b.left + b.width / 2, b.top);
       } else {
-        show("no", "Line closed ✕", esc(r.message || "Your code did not pass."));
+        show("no", "Line closed ✕", esc(r.message || "Your code did not pass.") + museHtml(r));
         say("please don't<br>call!"); shake();
       }
-    }).catch(function () {
+    }).catch(function (err) {
       checkBtn.classList.remove("loading");
-      show("no", "Line busy", "We couldn't reach the switchboard. Please try again in a moment.");
+      var detail = "";
+      if (/[?&]debug/.test(location.search)) {      // open the site with ?debug to see what went wrong
+        detail = '<small class="dbg">' + esc(String((err && err.message) || err)) + "</small>";
+      }
+      if (window.console) console.error("Code check failed:", err);
+      show("no", "Line busy", "We couldn't reach the switchboard. Please try again in a moment." + detail);
       shake();
     });
   }
