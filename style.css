@@ -887,3 +887,19 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 .muse b{font-family:"Klasikap","Grinched",var(--narrow);font-weight:400;font-size:1.15em;letter-spacing:.4px}
 
 .result .dbg{display:block;margin-top:8px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.18);font-weight:400;font-size:.75em;line-height:1.2;word-break:break-word;text-align:left}
+
+/* FONT FIX - CHECK RESULT TEXT */
+
+/* Your code passed. Merry Christmas! */
+#view-check .result {
+  font-family: "OgdredWeary", serif !important;
+}
+
+/* AND2BLE’s Yujin */
+#view-check .result .muse {
+  font-family: "Youthead", cursive !important;
+}
+
+#view-check .result .muse b {
+  font-family: "Klasikap", sans-serif !important;
+}
