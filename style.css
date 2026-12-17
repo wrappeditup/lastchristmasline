@@ -888,10 +888,16 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 
 .result .dbg{display:block;margin-top:8px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.18);font-weight:400;font-size:.75em;line-height:1.2;word-break:break-word;text-align:left}
 
-/* Font hasil Check Line */
+/* Tulisan pesan berhasil */
 .result b {
-  font-family: "KiwiSoda", var(--narrow) !important;
+  font-family: "OgdredWeary", "Klasikap", cursive !important;
   font-size: 30px;
+  font-weight: 400;
+}
+
+/* Nama Muse */
+.muse b {
+  font-family: "Arial Narrow Local", sans-serif !important;
   font-weight: 400;
 }
 
