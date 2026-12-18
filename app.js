@@ -251,7 +251,11 @@
   function renderResult(r) {
     if (r.pass) {
       var html =
-        '<b><span class="font-y">Y</span><span class="font-klasikap">our code passed. Merry Christma</span><span class="font-script">s!</span></b>';
+        '<b>' +
+        '<span style="font-family:OgdredWeary !important;font-size:40px !important">Y</span>' +
+        '<span style="font-family:Klasikap !important;font-size:28px !important">our code passed. Merry Christma</span>' +
+        '<span style="font-family:Youthead !important;font-size:40px !important">s!</span>' +
+        '</b>';
       if (r.message) html += "<span>" + esc(r.message) + "</span>";
       if (r.muse) html += '<span class="muse">Muse: <b class="muse-name">' + esc(r.muse) + "</b></span>";
       showResult("ok", html);
