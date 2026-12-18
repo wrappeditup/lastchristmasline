@@ -1,15 +1,9 @@
-BNWERI, (function () {
+(function () {
   "use strict";
-
-  window.LCL_CONFIG = {
+ window.LCL_CONFIG = {
     APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwQqFv1jJDl_skjVvurwDgHeezYVBSigWmSQd6xB4aSUnRUg9iYXI67MPNmSs0WOjAy/exec",
     YOUTUBE_ID: "aBpYk9vuneE",
     MUSIC_FILE: "Bleachers - Merry Christmas, Please Don't Call (Lyrics).mp3"
-  };
-
-})();
-
-  var CFG = window.LCL_CONFIG || {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -180,55 +174,11 @@ BNWERI, (function () {
     p.classList.remove("shake"); void p.offsetWidth; p.classList.add("shake");
   }
 
-/* ---------- music: Bleachers ---------- */
-var audio = $("#bgm");
-var btn = $("#musicBtn");
-var label = $("#musicLabel");
-
-var mode = "file";
-var playing = false;
-
-var MUSIC_FILE = CFG.MUSIC_FILE ||
-  "Bleachers - Merry Christmas, Please Don't Call (Lyrics).mp3";
-
-function setUI(on) {
-  playing = on;
-
-  btn.classList.toggle("playing", on);
-  btn.setAttribute("aria-pressed", String(on));
-
-  label.textContent = on ? "Pause music" : "Play music";
-}
-
-function startMusic() {
-  audio.src = MUSIC_FILE;
-  audio.loop = true;
-  audio.volume = 0.6;
-
-  audio.play()
-    .then(function () {
-      setUI(true);
-    })
-    .catch(function (error) {
-      console.error("Music error:", error);
-      label.textContent = "Song not found";
-      setUI(false);
-    });
-}
-
-function stopMusic() {
-  audio.pause();
-  setUI(false);
-}
-
-btn.addEventListener("click", function () {
-  if (playing) {
-    stopMusic();
-  } else {
-    startMusic();
-  }
-});
-
+  /* ---------- music ---------- */
+  var audio = $("#bgm"), btn = $("#musicBtn"), label = $("#musicLabel");
+  var mode = null;        // "file" | "synth"
+  var playing = false;
+  var actx = null, master = null, loopTimer = null;
 
   function setUI(on) {
     playing = on;
@@ -247,138 +197,96 @@ btn.addEventListener("click", function () {
     });
   }
 
+  /* built-in tune: "Jingle Bells" (public domain) + sleigh bells */
+  var N = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
+  var MELODY = [
+    ["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],["E",1],["G",1],["C",1.5],["D",.5],["E",4],
+    ["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],["E",1],["D",1],["D",1],["E",1],["D",2],["G",2],
+    ["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],["E",1],["G",1],["C",1.5],["D",.5],["E",4],
+    ["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],["G",1],["G",1],["F",1],["D",1],["C",4]
+  ];
+  var BEAT = 0.4;
 
-function songMissing(error) {
-  console.error("Bleachers music error:", error);
-
-  setUI(false);
-  label.textContent = "Song not found";
-  btn.title = "Cannot load: " + CFG.MUSIC_FILE;
-}
-
-function startMusic() {
-  if (!audio || !CFG.MUSIC_FILE) {
-    songMissing("Music file is not configured");
-    return;
-  }
-
-  audio.src = CFG.MUSIC_FILE;
-  audio.loop = true;
-  audio.volume = 0.6;
-
-  audio.play()
-    .then(function () {
-      setUI(true);
-    })
-    .catch(songMissing);
-}
-
-function stopMusic() {
-  audio.pause();
-  setUI(false);
-}
-
-btn.addEventListener("click", function () {
-  if (playing) {
-    stopMusic();
-  } else {
-    startMusic();
-  }
-});
-
-
-/* ---------- music: Bleachers ---------- */
-
-var audio = $("#bgm");
-var btn = $("#musicBtn");
-var label = $("#musicLabel");
-
-var playing = false;
-var MUSIC_FILE = CFG.MUSIC_FILE ||
-  "Bleachers - Merry Christmas, Please Don't Call (Lyrics).mp3";
-
-function setUI(on) {
-  playing = on;
-
-  btn.classList.toggle("playing", on);
-  btn.setAttribute("aria-pressed", String(on));
-
-  label.textContent = on ? "Pause music" : "Play music";
-}
-
-function startMusic() {
-  if (!audio || !MUSIC_FILE) {
-    label.textContent = "Song not found";
-    return;
-  }
-
-  audio.pause();
-  audio.src = MUSIC_FILE;
-  audio.loop = true;
-  audio.volume = 0.6;
-  audio.load();
-
-  audio.play()
-    .then(function () {
-      setUI(true);
-    })
-    .catch(function (error) {
-      console.error("Bleachers music error:", error);
-      setUI(false);
-      label.textContent = "Song not found";
+  function bell(freq, t, dur) {
+    [[1, "sine", 0.5], [2.76, "sine", 0.12], [4.1, "triangle", 0.05]].forEach(function (p) {
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = p[1]; o.frequency.value = freq * p[0];
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(p[2], t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.5);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.6);
     });
-}
-
-function stopMusic() {
-  if (!audio) return;
-
-  audio.pause();
-  setUI(false);
-}
-
-btn.addEventListener("click", function () {
-  if (playing) {
-    stopMusic();
-  } else {
-    startMusic();
   }
-});
+  function jingle(t) {
+    var len = Math.floor(actx.sampleRate * 0.06);
+    var buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var s = actx.createBufferSource(); s.buffer = buf;
+    var f = actx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 6000;
+    var g = actx.createGain(); g.gain.value = 0.08;
+    s.connect(f); f.connect(g); g.connect(master); s.start(t);
+  }
+  function scheduleTune() {
+    var t = actx.currentTime + 0.1, total = 0;
+    MELODY.forEach(function (n) {
+      bell(N[n[0]], t + total * BEAT, n[1] * BEAT);
+      total += n[1];
+    });
+    for (var b = 0; b < total; b += 1) jingle(t + b * BEAT);
+    loopTimer = setTimeout(scheduleTune, (total * BEAT + 1.2) * 1000);
+  }
+  function startSynth() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    actx = new AC();
+    master = actx.createGain(); master.gain.value = 0.35; master.connect(actx.destination);
+    scheduleTune();
+    return true;
+  }
+  function stopSynth() {
+    clearTimeout(loopTimer);
+    if (actx) { actx.close(); actx = null; }
+  }
 
-/* Reset button when audio ends or fails */
-audio.addEventListener("ended", function () {
-  setUI(false);
-});
+  // The single-file preview embeds the song as a data: URI. Some hosts refuse data: audio, so turn it into a blob: URL.
+  var blobSrc = null;
+  function playableSrc(src) {
+    if (src.indexOf("data:") !== 0) return src;
+    if (blobSrc) return blobSrc;
+    try {
+      var bin = atob(src.split(",")[1]), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      blobSrc = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+      return blobSrc;
+    } catch (e) { return src; }
+  }
+  function songMissing() {
+    label.textContent = "Song not found";
+    btn.title = "christmas.mp3 is missing from the site files";
+    setTimeout(function () { label.textContent = playing ? "Pause music" : "Play music"; }, 3000);
+  }
+  function startMusic() {
+    // Only the Bleachers song (christmas.mp3) is ever played. No substitute tune.
+    return checkFile().then(function (hasFile) {
+      if (!hasFile) { songMissing(); return; }
+      mode = "file";
+      audio.src = playableSrc(CFG.MUSIC_FILE); audio.volume = 0.6;
+      return audio.play().then(function () { setUI(true); }).catch(songMissing);
+    });
+  }
+  function stopMusic() {
+    if (mode === "file") audio.pause();
+    if (mode === "synth") stopSynth();
+    setUI(false);
+  }
+  btn.addEventListener("click", function () { playing ? stopMusic() : startMusic(); });
 
-audio.addEventListener("error", function () {
-  setUI(false);
-  label.textContent = "Song not found";
-});
-
-/* ---------- intro ---------- */
-var intro = $("#intro");
-
-function closeIntro() {
-  intro.classList.add("gone");
-  setTimeout(function () {
-    intro.remove();
-  }, 800);
-}
-
-$("#btnAnswer").addEventListener("click", function () {
-  startMusic();
-  closeIntro();
-  confetti(18, innerWidth / 2, innerHeight / 2);
-});
-
-$("#btnDecline").addEventListener("click", function () {
-  closeIntro();
-  say("Rude…<br>but okay.");
-
-  setTimeout(function () {
-    say("please don't<br>call!");
-  }, 2500);
-});
-
+  /* ---------- intro ---------- */
+  var intro = $("#intro");
+  function closeIntro() { intro.classList.add("gone"); setTimeout(function () { intro.remove(); }, 800); }
+  $("#btnAnswer").addEventListener("click", function () { startMusic(); closeIntro(); confetti(18, innerWidth / 2, innerHeight / 2); });
+  $("#btnDecline").addEventListener("click", function () { closeIntro(); say("Rude…<br>but okay."); setTimeout(function () { say("please don't<br>call!"); }, 2500); });
 
   /* ---------- confetti ---------- */
   function confetti(n, x, y) {
@@ -421,7 +329,7 @@ $("#btnDecline").addEventListener("click", function () {
   function lookupSheet(code) {
     var url = CFG.SHEET_CSV_URL;
     url += (url.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now();
-    return fetch(url, { cache: "no-store" })
+    return fetch(url)
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(function (txt) {
         var rows = parseCSV(txt);
@@ -446,17 +354,35 @@ $("#btnDecline").addEventListener("click", function () {
       });
   }
 
+  // Loads the script's answer without CORS (a <script> tag). Needs Code.gs v4 (callback support).
+  function jsonp(url) {
+    return new Promise(function (resolve, reject) {
+      var name = "__lcl_" + Date.now() + "_" + Math.floor(Math.random() * 1e6), s = document.createElement("script"), t;
+      function cleanup() { clearTimeout(t); try { delete window[name]; } catch (e) { window[name] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+      window[name] = function (d) { cleanup(); resolve(d); };
+      s.onerror = function () { cleanup(); reject(new Error("Could not load the Google script (blocked or offline).")); };
+      t = setTimeout(function () { cleanup(); reject(new Error("The Google script did not answer. Redeploy Code.gs as a New version.")); }, 12000);
+      s.src = url + "&callback=" + name;
+      document.head.appendChild(s);
+    });
+  }
+
   function lookupScript(code) {
     var url = CFG.APPS_SCRIPT_URL;
     url += (url.indexOf("?") > -1 ? "&" : "?") + "code=" + encodeURIComponent(code) + "&t=" + Date.now();
-    return fetch(url, { cache: "no-store" })
+    function fromJson(j) {
+      if (j.error) throw new Error(j.error);
+      return j.found ? { pass: !!j.pass, message: j.message || "", muse: j.muse || "", undecided: !!j.undecided } : null;
+    }
+    return fetch(url)                                   // plain GET: no custom headers, no CORS preflight
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(function (t) {
         var j;
         try { j = JSON.parse(t); }
         catch (e) { throw new Error("The script did not return data. In Deploy > Manage deployments, 'Who has access' must be Anyone."); }
-        if (j.error) throw new Error(j.error);
-        return j.found ? { pass: !!j.pass, message: j.message || "", muse: j.muse || "", undecided: !!j.undecided } : null;
+        return fromJson(j);
+      }, function () {                                  // fetch itself failed (CORS, network): try the <script> route
+        return jsonp(url).then(fromJson);
       });
   }
 
@@ -486,12 +412,8 @@ $("#btnDecline").addEventListener("click", function () {
       input.focus(); shake(); return;
     }
     checkBtn.classList.add("loading");
-show(
-  "wait",
-  '<span class="connect-font">Connecting…</span>',
-  '<span class="connect-font">Dialing the Last Christmas Line</span>'
-);
-say("Calling…<br>wait!");
+    show("wait", "Connecting…", "Dialing the Last Christmas Line");
+    say("Calling…<br>wait!");
 
     var p;
     if (CFG.APPS_SCRIPT_URL) p = lookupScript(code);
@@ -507,10 +429,8 @@ say("Calling…<br>wait!");
         show("no", "Not found", "We couldn't find that code.");
         say("Wrong<br>number!"); shake();
       } else if (r.pass) {
-       show("ok",
-  '<span class="first-y">Y</span><span class="main-text">our code passed. Merry Christma</span><span class="last-s">s!</span>',
-  museName(r) + (r.message ? '<span class="note">' + esc(r.message) + "</span>" : "")
-);
+        show("ok", "Your code passed. Merry Christmas!", museName(r) + (r.message ? '<span class="note">' + esc(r.message) + "</span>" : ""));
+        say("Pick up!<br>Merry<br>Christmas!");
         var b = checkBtn.getBoundingClientRect();
         confetti(40, b.left + b.width / 2, b.top);
       } else {
