@@ -892,7 +892,7 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 .result b,
 .result.show b,
 .result.ok b {
-  font-family: "OgdredWeary", "Youthead", "Klasikap" !important;
+  font-family: "Youthead", "Klasikap" !important;
   font-size: 30px !important;
   font-weight: 400 !important;
 }
