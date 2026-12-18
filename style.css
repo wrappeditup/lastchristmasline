@@ -11,21 +11,25 @@
 @font-face{font-family:"Arial Narrow Local";src:url("arialnarrow_italic.ttf");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Arial Narrow Local";src:url("arialnarrow_bolditalic.ttf");font-weight:700;font-style:italic;font-display:swap}
 
-/* ===== HASIL: Your code passed. Merry Christmas! ===== */
-.result b,
-.result.show b,
-.result.ok b {
-  font-family: "Youthead", "Klasikap", sans-serif !important;
-  font-size: 30px !important;
-  font-weight: 400 !important;
+/* Y = OgdredWeary */
+.result .font-y {
+  font-family: "OgdredWeary" !important;
 }
 
-/* ===== MUSE ===== */
+/* our code passed. Merry Christma = Klasikap */
+.result .font-klasikap {
+  font-family: "Klasikap" !important;
+}
+
+/* s terakhir = Youthead */
+.result .font-script {
+  font-family: "Youthead" !important;
+}
+
+/* Nama Muse */
 .muse,
 .muse b {
   font-family: "Arial Narrow Local", sans-serif !important;
-  font-size: inherit !important;
-  font-weight: 400 !important;
 }
 
 :root{
