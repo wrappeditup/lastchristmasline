@@ -14,19 +14,19 @@
 /* Y = OgdredWeary */
 .result .font-y {
   font-family: "OgdredWeary" !important;
-  font-size: 12px !important;
+  font-size: 10px !important;
 }
 
 /* our code passed. Merry Christma = Klasikap */
 .result .font-klasikap {
   font-family: "Klasikap" !important;
-  font-size: 12px !important;
+  font-size: 10px !important;
 }
 
 /* s terakhir dan ! = Youthead */
 .result .font-script {
   font-family: "Youthead" !important;
-  font-size: 12px !important;
+  font-size: 10px !important;
 }
 
 /* Nama Muse */
