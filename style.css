@@ -952,9 +952,7 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 .lmenu { position: relative; z-index: 10; }
 .menu-pill { position: absolute; z-index: 20; }
 
-@font-face { font-family: "OgdredWeary"; src: url("OgdredWeary.ttf") format("truetype"); }
-@font-face { font-family: "Youthead"; src: url("Youthead.ttf") format("truetype"); }
-
-.f-ogdred   { font-family: "OgdredWeary", cursive; }
-.f-klasikap { font-family: "Klasikap", sans-serif; }
-.f-youthead { font-family: "Youthead", cursive; }
+.result.ok b .font-y      { font-family: "OgdredWeary" !important; font-size: 40px !important; }
+.result.ok b .font-klasikap { font-family: "Klasikap" !important;  font-size: 28px !important; }
+.result.ok b .font-script { font-family: "Youthead" !important;   font-size: 40px !important; }
+.result.ok { font-size: 18px !important; }
