@@ -1,6 +1,9 @@
 (function () {
   "use strict";
-  var CFG = window.LCL_CONFIG || {};
+  window.LCL_CONFIG = {
+    APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw0fde0a0vaaG_SCiBkqqXuL46YqYy78jRkZXFznSchg6tLpw8Fj2lBFO9TPlPjCn7C/exec",
+    YOUTUBE_ID: "aBpYk9vuneE"
+  };
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
