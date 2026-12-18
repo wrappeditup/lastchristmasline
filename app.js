@@ -180,11 +180,55 @@
     p.classList.remove("shake"); void p.offsetWidth; p.classList.add("shake");
   }
 
-  /* ---------- music ---------- */
-  var audio = $("#bgm"), btn = $("#musicBtn"), label = $("#musicLabel");
-  var mode = null;        // "file" | "synth"
-  var playing = false;
-  var actx = null, master = null, loopTimer = null;
+/* ---------- music: Bleachers ---------- */
+var audio = $("#bgm");
+var btn = $("#musicBtn");
+var label = $("#musicLabel");
+
+var mode = "file";
+var playing = false;
+
+var MUSIC_FILE = CFG.MUSIC_FILE ||
+  "Bleachers - Merry Christmas, Please Don't Call (Lyrics).mp3";
+
+function setUI(on) {
+  playing = on;
+
+  btn.classList.toggle("playing", on);
+  btn.setAttribute("aria-pressed", String(on));
+
+  label.textContent = on ? "Pause music" : "Play music";
+}
+
+function startMusic() {
+  audio.src = MUSIC_FILE;
+  audio.loop = true;
+  audio.volume = 0.6;
+
+  audio.play()
+    .then(function () {
+      setUI(true);
+    })
+    .catch(function (error) {
+      console.error("Music error:", error);
+      label.textContent = "Song not found";
+      setUI(false);
+    });
+}
+
+function stopMusic() {
+  audio.pause();
+  setUI(false);
+}
+
+btn.addEventListener("click", function () {
+  if (playing) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+});
+
 
   function setUI(on) {
     playing = on;
@@ -203,96 +247,138 @@
     });
   }
 
-  /* built-in tune: "Jingle Bells" (public domain) + sleigh bells */
-  var N = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
-  var MELODY = [
-    ["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],["E",1],["G",1],["C",1.5],["D",.5],["E",4],
-    ["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],["E",1],["D",1],["D",1],["E",1],["D",2],["G",2],
-    ["E",1],["E",1],["E",2],["E",1],["E",1],["E",2],["E",1],["G",1],["C",1.5],["D",.5],["E",4],
-    ["F",1],["F",1],["F",1.5],["F",.5],["F",1],["E",1],["E",1],["E",.5],["E",.5],["G",1],["G",1],["F",1],["D",1],["C",4]
-  ];
-  var BEAT = 0.4;
 
-  function bell(freq, t, dur) {
-    [[1, "sine", 0.5], [2.76, "sine", 0.12], [4.1, "triangle", 0.05]].forEach(function (p) {
-      var o = actx.createOscillator(), g = actx.createGain();
-      o.type = p[1]; o.frequency.value = freq * p[0];
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(p[2], t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.5);
-      o.connect(g); g.connect(master);
-      o.start(t); o.stop(t + dur + 0.6);
-    });
-  }
-  function jingle(t) {
-    var len = Math.floor(actx.sampleRate * 0.06);
-    var buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
-    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-    var s = actx.createBufferSource(); s.buffer = buf;
-    var f = actx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 6000;
-    var g = actx.createGain(); g.gain.value = 0.08;
-    s.connect(f); f.connect(g); g.connect(master); s.start(t);
-  }
-  function scheduleTune() {
-    var t = actx.currentTime + 0.1, total = 0;
-    MELODY.forEach(function (n) {
-      bell(N[n[0]], t + total * BEAT, n[1] * BEAT);
-      total += n[1];
-    });
-    for (var b = 0; b < total; b += 1) jingle(t + b * BEAT);
-    loopTimer = setTimeout(scheduleTune, (total * BEAT + 1.2) * 1000);
-  }
-  function startSynth() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    actx = new AC();
-    master = actx.createGain(); master.gain.value = 0.35; master.connect(actx.destination);
-    scheduleTune();
-    return true;
-  }
-  function stopSynth() {
-    clearTimeout(loopTimer);
-    if (actx) { actx.close(); actx = null; }
+function songMissing(error) {
+  console.error("Bleachers music error:", error);
+
+  setUI(false);
+  label.textContent = "Song not found";
+  btn.title = "Cannot load: " + CFG.MUSIC_FILE;
+}
+
+function startMusic() {
+  if (!audio || !CFG.MUSIC_FILE) {
+    songMissing("Music file is not configured");
+    return;
   }
 
-  // The single-file preview embeds the song as a data: URI. Some hosts refuse data: audio, so turn it into a blob: URL.
-  var blobSrc = null;
-  function playableSrc(src) {
-    if (src.indexOf("data:") !== 0) return src;
-    if (blobSrc) return blobSrc;
-    try {
-      var bin = atob(src.split(",")[1]), bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      blobSrc = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
-      return blobSrc;
-    } catch (e) { return src; }
+  audio.src = CFG.MUSIC_FILE;
+  audio.loop = true;
+  audio.volume = 0.6;
+
+  audio.play()
+    .then(function () {
+      setUI(true);
+    })
+    .catch(songMissing);
+}
+
+function stopMusic() {
+  audio.pause();
+  setUI(false);
+}
+
+btn.addEventListener("click", function () {
+  if (playing) {
+    stopMusic();
+  } else {
+    startMusic();
   }
-  function songMissing() {
+});
+
+
+/* ---------- music: Bleachers ---------- */
+
+var audio = $("#bgm");
+var btn = $("#musicBtn");
+var label = $("#musicLabel");
+
+var playing = false;
+var MUSIC_FILE = CFG.MUSIC_FILE ||
+  "Bleachers - Merry Christmas, Please Don't Call (Lyrics).mp3";
+
+function setUI(on) {
+  playing = on;
+
+  btn.classList.toggle("playing", on);
+  btn.setAttribute("aria-pressed", String(on));
+
+  label.textContent = on ? "Pause music" : "Play music";
+}
+
+function startMusic() {
+  if (!audio || !MUSIC_FILE) {
     label.textContent = "Song not found";
-    btn.title = "christmas.mp3 is missing from the site files";
-    setTimeout(function () { label.textContent = playing ? "Pause music" : "Play music"; }, 3000);
+    return;
   }
-  function startMusic() {
-    // Only the Bleachers song (christmas.mp3) is ever played. No substitute tune.
-    return checkFile().then(function (hasFile) {
-      if (!hasFile) { songMissing(); return; }
-      mode = "file";
-      audio.src = playableSrc(CFG.MUSIC_FILE); audio.volume = 0.6;
-      return audio.play().then(function () { setUI(true); }).catch(songMissing);
-    });
-  }
-  function stopMusic() {
-    if (mode === "file") audio.pause();
-    if (mode === "synth") stopSynth();
-    setUI(false);
-  }
-  btn.addEventListener("click", function () { playing ? stopMusic() : startMusic(); });
 
-  /* ---------- intro ---------- */
-  var intro = $("#intro");
-  function closeIntro() { intro.classList.add("gone"); setTimeout(function () { intro.remove(); }, 800); }
-  $("#btnAnswer").addEventListener("click", function () { startMusic(); closeIntro(); confetti(18, innerWidth / 2, innerHeight / 2); });
-  $("#btnDecline").addEventListener("click", function () { closeIntro(); say("Rude…<br>but okay."); setTimeout(function () { say("please don't<br>call!"); }, 2500); });
+  audio.pause();
+  audio.src = MUSIC_FILE;
+  audio.loop = true;
+  audio.volume = 0.6;
+  audio.load();
+
+  audio.play()
+    .then(function () {
+      setUI(true);
+    })
+    .catch(function (error) {
+      console.error("Bleachers music error:", error);
+      setUI(false);
+      label.textContent = "Song not found";
+    });
+}
+
+function stopMusic() {
+  if (!audio) return;
+
+  audio.pause();
+  setUI(false);
+}
+
+btn.addEventListener("click", function () {
+  if (playing) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+});
+
+/* Reset button when audio ends or fails */
+audio.addEventListener("ended", function () {
+  setUI(false);
+});
+
+audio.addEventListener("error", function () {
+  setUI(false);
+  label.textContent = "Song not found";
+});
+
+/* ---------- intro ---------- */
+var intro = $("#intro");
+
+function closeIntro() {
+  intro.classList.add("gone");
+  setTimeout(function () {
+    intro.remove();
+  }, 800);
+}
+
+$("#btnAnswer").addEventListener("click", function () {
+  startMusic();
+  closeIntro();
+  confetti(18, innerWidth / 2, innerHeight / 2);
+});
+
+$("#btnDecline").addEventListener("click", function () {
+  closeIntro();
+  say("Rude…<br>but okay.");
+
+  setTimeout(function () {
+    say("please don't<br>call!");
+  }, 2500);
+});
+
 
   /* ---------- confetti ---------- */
   function confetti(n, x, y) {
