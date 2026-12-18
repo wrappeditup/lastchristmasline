@@ -1,4 +1,4 @@
-(function () {
+BNWERI, (function () {
   "use strict";
 
   window.LCL_CONFIG = {
