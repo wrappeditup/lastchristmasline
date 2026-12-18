@@ -395,8 +395,12 @@
       input.focus(); shake(); return;
     }
     checkBtn.classList.add("loading");
-    show("wait", "Connecting…", "Dialing the Last Christmas Line");
-    say("Calling…<br>wait!");
+show(
+  "wait",
+  '<span class="connect-font">Connecting…</span>',
+  '<span class="connect-font">Dialing the Last Christmas Line</span>'
+);
+say("Calling…<br>wait!");
 
     var p;
     if (CFG.APPS_SCRIPT_URL) p = lookupScript(code);
