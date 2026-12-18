@@ -951,3 +951,10 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 .title, .bubble, .t-glow { pointer-events: none; }
 .lmenu { position: relative; z-index: 10; }
 .menu-pill { position: absolute; z-index: 20; }
+
+@font-face { font-family: "OgdredWeary"; src: url("OgdredWeary.ttf") format("truetype"); }
+@font-face { font-family: "Youthead"; src: url("Youthead.ttf") format("truetype"); }
+
+.f-ogdred   { font-family: "OgdredWeary", cursive; }
+.f-klasikap { font-family: "Klasikap", sans-serif; }
+.f-youthead { font-family: "Youthead", cursive; }
