@@ -7,6 +7,7 @@
   CFG.APPS_SCRIPT_URL = CFG.APPS_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbw0fde0a0vaaG_SCiBkqqXuL46YqYy78jRkZXFznSchg6tLpw8Fj2lBFO9TPlPjCn7C/exec";
   CFG.YOUTUBE_ID = CFG.YOUTUBE_ID || "aBpYk9vuneE";
   var PASS_WORDS = CFG.PASS_WORDS || ["pass", "passed", "yes", "ok", "lolos", "true", "approved"];
+  var PENDING_WORDS = CFG.PENDING_WORDS || ["pending", "undecided", "wait", "waiting", "maybe", "menunggu"];
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -241,6 +242,11 @@
     if (v === false || v == null) return false;
     return PASS_WORDS.indexOf(String(v).trim().toLowerCase()) > -1;
   }
+  
+    function isPending(v) {
+    if (v == null) return false;
+    return PENDING_WORDS.indexOf(String(v).trim().toLowerCase()) > -1;
+  }
 
   function showResult(kind, html) {
     if (!resultBox) return;
@@ -259,6 +265,9 @@
       if (r.message) html += "<span>" + esc(r.message) + "</span>";
       if (r.muse) html += '<span class="muse">Muse: <b class="muse-name">' + esc(r.muse) + "</b></span>";
       showResult("ok", html);
+    } else if (r.pending) {
+      var pmsg = r.message || "Your line is still undecided. Check again later.";
+      showResult("pending", "<b>Still undecided</b><span>" + esc(pmsg) + "</span>");
     } else {
       var msg = r.message || "Not this time. Please don't call!";
       showResult("no", "<b>Line closed</b><span>" + esc(msg) + "</span>");
@@ -270,13 +279,14 @@
     if (!data) return null;
     if (typeof data === "string") {
       var parts = data.split("|").map(function (s) { return s.trim(); });
-      if (parts.length >= 2) return { pass: isPass(parts[1]), message: parts[2] || "", muse: parts[3] || "" };
+      if (parts.length >= 2) return { pass: isPass(parts[1]), pending: isPending(parts[1]), message: parts[2] || "", muse: parts[3] || "" };
       return null;
     }
     if (data.found === false) return { pass: false, message: data.message || "Code not found." };
     var status = data.status !== undefined ? data.status : data.pass;
     return {
       pass: isPass(status),
+      pending: isPending(status),
       message: data.message || data.msg || "",
       muse: data.muse || data.Muse || ""
     };
@@ -321,7 +331,7 @@
       .then(function (r) {
         checkBtn.classList.remove("loading");
         renderResult(r);
-        if (!r.pass) shake();
+        if (!r.pass && !r.pending) shake();
       });
   }
 
