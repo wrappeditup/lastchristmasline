@@ -14,19 +14,19 @@
 /* Y = OgdredWeary */
 .result .font-y {
   font-family: "OgdredWeary" !important;
-  font-size: 10px !important;
+  font-size: 8px !important;
 }
 
 /* our code passed. Merry Christma = Klasikap */
 .result .font-klasikap {
   font-family: "Klasikap" !important;
-  font-size: 10px !important;
+  font-size: 8px !important;
 }
 
 /* s terakhir dan ! = Youthead */
 .result .font-script {
   font-family: "Youthead" !important;
-  font-size: 10px !important;
+  font-size: 8px !important;
 }
 
 /* Nama Muse */
@@ -927,4 +927,11 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 .result .muse b,
 .result .muse-name {
   font-family: "Arial Narrow Local" !important;
+}
+
+/* Connecting */
+.connecting,
+.connecting b {
+  font-family: "Arial Narrow", sans-serif !important;
+  font-size: 9px !important;
 }
