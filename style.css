@@ -948,3 +948,6 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
   font-family: "Arial Narrow", sans-serif !important;
   font-size: 18px !important;
 }
+.title, .bubble, .t-glow { pointer-events: none; }
+.lmenu { position: relative; z-index: 10; }
+.menu-pill { position: absolute; z-index: 20; }
