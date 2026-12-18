@@ -956,3 +956,4 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 .result.ok b .font-klasikap { font-family: "Klasikap" !important;  font-size: 28px !important; }
 .result.ok b .font-script { font-family: "Youthead" !important;   font-size: 40px !important; }
 .result.ok { font-size: 18px !important; }
+.result.pending { background: linear-gradient(#f6dc8e, #d9a441); color: #4f0a16; border: 3px solid #8a5a10; }
