@@ -11,6 +11,23 @@
 @font-face{font-family:"Arial Narrow Local";src:url("arialnarrow_italic.ttf");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Arial Narrow Local";src:url("arialnarrow_bolditalic.ttf");font-weight:700;font-style:italic;font-display:swap}
 
+/* ===== HASIL: Your code passed. Merry Christmas! ===== */
+.result b,
+.result.show b,
+.result.ok b {
+  font-family: "Youthead", "Klasikap", sans-serif !important;
+  font-size: 30px !important;
+  font-weight: 400 !important;
+}
+
+/* ===== MUSE ===== */
+.muse,
+.muse b {
+  font-family: "Arial Narrow Local", sans-serif !important;
+  font-size: inherit !important;
+  font-weight: 400 !important;
+}
+
 :root{
   --maroon:#7a1124;
   --maroon-d:#4f0a16;
@@ -887,18 +904,3 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 .muse b{font-family:"Klasikap","Grinched",var(--narrow);font-weight:400;font-size:1.15em;letter-spacing:.4px}
 
 .result .dbg{display:block;margin-top:8px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.18);font-weight:400;font-size:.75em;line-height:1.2;word-break:break-word;text-align:left}
-
-/* Font untuk teks hasil */
-.result b,
-.result.show b,
-.result.ok b {
-  font-family: "Youthead", "Klasikap" !important;
-  font-size: 30px !important;
-  font-weight: 400 !important;
-}
-
-/* Font untuk nama Muse */
-.muse,
-.muse b {
-  font-family: "Arial Narrow Local", sans-serif !important;
-}
