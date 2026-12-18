@@ -37,7 +37,7 @@ window.LCL_CONFIG = {
   // === OPTION A: GOOGLE DOCS (recommended) ===
   // Deploy Code.gs (see README), then paste the
   // Web app URL here, e.g. "https://script.google.com/macros/s/AKfy.../exec"
-  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyyipKi2iQL-DOBvwJDRHz9mPTMJbh-39z1DfVaHPztjWpy1wkdXyqu_YvmFtDUTJlHdQ/exec",
+   APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw0fde0a0vaaG_SCiBkqqXuL46YqYy78jRkZXFznSchg6tLpw8Fj2lBFO9TPlPjCn7C/exec",
 
   // === OPTION B: GOOGLE SHEET (published CSV) ===
   // Paste your published CSV link here, e.g.
