@@ -412,8 +412,10 @@
         show("no", "Not found", "We couldn't find that code.");
         say("Wrong<br>number!"); shake();
       } else if (r.pass) {
-        show("ok", "Your code passed. Merry Christmas!", museName(r) + (r.message ? '<span class="note">' + esc(r.message) + "</span>" : ""));
-        say("Pick up!<br>Merry<br>Christmas!");
+       show("ok",
+  '<span class="first-y">Y</span><span class="main-text">our code passed. Merry Christma</span><span class="last-s">s!</span>',
+  museName(r) + (r.message ? '<span class="note">' + esc(r.message) + "</span>" : "")
+);
         var b = checkBtn.getBoundingClientRect();
         confetti(40, b.left + b.width / 2, b.top);
       } else {
