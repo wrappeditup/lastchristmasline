@@ -908,3 +908,20 @@ p.vm-line.vm-final{font-family:"Youthead","OgdredWeary",var(--narrow);font-size:
 .muse b{font-family:"Klasikap","Grinched",var(--narrow);font-weight:400;font-size:1.15em;letter-spacing:.4px}
 
 .result .dbg{display:block;margin-top:8px;padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.18);font-weight:400;font-size:.75em;line-height:1.2;word-break:break-word;text-align:left}
+.result.ok .first-y {
+  font-family: "OgdredWeary" !important;
+}
+
+.result.ok .main-text {
+  font-family: "Klasikap" !important;
+}
+
+.result.ok .last-s {
+  font-family: "Youthead" !important;
+}
+
+.result .muse,
+.result .muse b,
+.result .muse-name {
+  font-family: "Arial Narrow Local" !important;
+}
